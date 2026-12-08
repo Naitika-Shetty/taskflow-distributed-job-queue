@@ -35,7 +35,8 @@ public class JobController {
 
         return jobService.createJob(
                 request.jobType(),
-                request.payload());
+                request.payload(),
+                request.priority());
     }
 
     @GetMapping

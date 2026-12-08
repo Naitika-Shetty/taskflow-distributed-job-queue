@@ -31,6 +31,10 @@ public class Job {
     @Column(nullable = false)
     private JobStatus status = JobStatus.PENDING;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "varchar(255) default 'MEDIUM'")
+    private JobPriority priority = JobPriority.MEDIUM;
+
     @Column(nullable = false)
     private int retryCount = 0;
 
@@ -91,5 +95,13 @@ public class Job {
 
     public void setNextRetryAt(LocalDateTime nextRetryAt) {
         this.nextRetryAt = nextRetryAt;
+    }
+
+    public JobPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(JobPriority priority) {
+        this.priority = priority;
     }
 }

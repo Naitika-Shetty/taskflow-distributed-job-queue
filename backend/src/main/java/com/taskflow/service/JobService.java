@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.taskflow.entity.Job;
+import com.taskflow.entity.JobPriority;
 import com.taskflow.entity.JobStatus;
 import com.taskflow.repository.JobRepository;
 
@@ -20,12 +21,15 @@ public class JobService {
         this.jobRepository = jobRepository;
     }
 
-    public Job createJob(String jobType, String payload) {
+    public Job createJob(String jobType, String payload, JobPriority priority) {
 
         Job job = new Job();
 
         job.setJobType(jobType);
         job.setPayload(payload);
+
+        job.setPriority(
+                priority != null ? priority : JobPriority.MEDIUM);
 
         return jobRepository.save(job);
     }
